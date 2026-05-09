@@ -1,0 +1,107 @@
+2026-04-27 22:53:24,356 - __main__ - INFO - Initializing sales report scheduler at 2026-04-27 22:53:24.356748
+2026-04-27 22:53:24,357 - __main__ - INFO - Running initial report for testing...
+2026-04-27 22:53:24,357 - __main__ - INFO - ============================================================
+2026-04-27 22:53:24,357 - __main__ - INFO - Starting weekly sales report...
+2026-04-27 22:53:24,357 - __main__ - INFO - ============================================================
+2026-04-27 22:53:24,357 - __main__ - INFO - Step 1: Loading sales data...
+2026-04-27 22:53:24,369 - analyzer - INFO - Loaded 5 rows from data/sales.csv
+2026-04-27 22:53:24,370 - analyzer - INFO - Using last 5 rows for analysis
+2026-04-27 22:53:24,374 - __main__ - INFO - ✓ Sales data loaded successfully
+2026-04-27 22:53:24,374 - __main__ - INFO - Step 2: Generating report with Mistral AI...
+2026-04-27 22:53:24,531 - analyzer - INFO - Sending data to Mistral (attempt 1/2)...
+2026-04-27 22:53:26,398 - httpx - INFO - HTTP Request: POST https://api.mistral.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-27 22:53:26,402 - analyzer - INFO - Report generated successfully
+2026-04-27 22:53:26,403 - __main__ - INFO - ✓ Report generated successfully
+2026-04-27 22:53:26,403 - __main__ - INFO - Step 3: Sending report by email...
+2026-04-27 22:53:26,403 - emailer - INFO - Connecting to SMTP server...
+2026-04-27 22:53:26,876 - emailer - ERROR - SMTP authentication failed. Check EMAIL_SENDER and EMAIL_PASSWORD.
+2026-04-27 22:53:26,876 - __main__ - ERROR - Unexpected error: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials ffacd0b85a97d-4463f5b50c1sm897218f8f.17 - gsmtp')
+Traceback (most recent call last):
+  File "/Users/shully/Desktop/mistral/sales-report-agent/main.py", line 50, in run_weekly_report
+    send_report(report)
+    ~~~~~~~~~~~^^^^^^^^
+  File "/Users/shully/Desktop/mistral/sales-report-agent/emailer.py", line 53, in send_report
+    server.login(sender, password)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/smtplib.py", line 762, in login
+    raise last_exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/smtplib.py", line 751, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/smtplib.py", line 669, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials ffacd0b85a97d-4463f5b50c1sm897218f8f.17 - gsmtp')
+2026-04-27 23:37:12,469 - __main__ - INFO - Initializing sales report scheduler at 2026-04-27 23:37:12.469614
+2026-04-27 23:37:12,470 - __main__ - INFO - Running initial report for testing...
+2026-04-27 23:37:12,470 - __main__ - INFO - ============================================================
+2026-04-27 23:37:12,470 - __main__ - INFO - Starting weekly sales report...
+2026-04-27 23:37:12,470 - __main__ - INFO - ============================================================
+2026-04-27 23:37:12,470 - __main__ - INFO - Step 1: Loading sales data...
+2026-04-27 23:37:12,472 - analyzer - INFO - Loaded 5 rows from data/sales.csv
+2026-04-27 23:37:12,472 - analyzer - INFO - Using last 5 rows for analysis
+2026-04-27 23:37:12,474 - __main__ - INFO - ✓ Sales data loaded successfully
+2026-04-27 23:37:12,474 - __main__ - INFO - Step 2: Generating report with Mistral AI...
+2026-04-27 23:37:12,556 - analyzer - INFO - Sending data to Mistral (attempt 1/2)...
+2026-04-27 23:37:14,369 - httpx - INFO - HTTP Request: POST https://api.mistral.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-27 23:37:14,373 - analyzer - INFO - Report generated successfully
+2026-04-27 23:37:14,373 - __main__ - INFO - ✓ Report generated successfully
+2026-04-27 23:37:14,373 - __main__ - INFO - Step 3: Sending report by email...
+2026-04-27 23:37:14,373 - emailer - INFO - Connecting to SMTP server...
+2026-04-27 23:37:15,122 - emailer - INFO - Report sent successfully to: shullyson4u2c1@gmail.com
+2026-04-27 23:37:15,123 - __main__ - INFO - ✓ Report sent successfully
+2026-04-27 23:37:15,123 - __main__ - INFO - ============================================================
+2026-04-27 23:37:15,123 - __main__ - INFO - ✓ Weekly report completed successfully!
+2026-04-27 23:37:15,123 - __main__ - INFO - ============================================================
+2026-04-27 23:37:15,124 - __main__ - INFO - Scheduler configured: Weekly reports at Monday 8:00 AM
+2026-04-27 23:37:15,124 - __main__ - INFO - Scheduler running. Press Ctrl+C to exit.
+2026-04-27 23:39:16,583 - __main__ - INFO - Scheduler stopped by user
+2026-04-27 23:39:46,092 - __main__ - INFO - Initializing sales report scheduler at 2026-04-27 23:39:46.092885
+2026-04-27 23:39:46,093 - __main__ - INFO - TEST_MODE enabled - running report immediately
+2026-04-27 23:39:46,093 - __main__ - INFO - ============================================================
+2026-04-27 23:39:46,093 - __main__ - INFO - Starting weekly sales report...
+2026-04-27 23:39:46,093 - __main__ - INFO - ============================================================
+2026-04-27 23:39:46,093 - __main__ - INFO - Step 1: Loading sales data...
+2026-04-27 23:39:46,098 - analyzer - INFO - Loaded 5 rows from data/sales.csv
+2026-04-27 23:39:46,099 - analyzer - INFO - Using last 5 rows for analysis
+2026-04-27 23:39:46,101 - __main__ - INFO - ✓ Sales data loaded successfully
+2026-04-27 23:39:46,101 - __main__ - INFO - Step 2: Generating report with Mistral AI...
+2026-04-27 23:39:46,173 - analyzer - INFO - Sending data to Mistral (attempt 1/2)...
+2026-04-27 23:39:48,589 - httpx - INFO - HTTP Request: POST https://api.mistral.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-27 23:39:48,594 - analyzer - INFO - Report generated successfully
+2026-04-27 23:39:48,594 - __main__ - INFO - ✓ Report generated successfully
+2026-04-27 23:39:48,594 - __main__ - INFO - Step 3: Sending report by email...
+2026-04-27 23:39:48,610 - emailer - INFO - Connecting to SMTP server...
+2026-04-27 23:39:49,315 - emailer - INFO - Report sent successfully to: shullyson4u2c1@gmail.com
+2026-04-27 23:39:49,316 - __main__ - INFO - ✓ Report sent successfully
+2026-04-27 23:39:49,316 - __main__ - INFO - ============================================================
+2026-04-27 23:39:49,316 - __main__ - INFO - ✓ Weekly report completed successfully!
+2026-04-27 23:39:49,316 - __main__ - INFO - ============================================================
+2026-04-27 23:39:49,316 - __main__ - INFO - Test run complete. Exiting.
+2026-04-27 23:41:21,019 - __main__ - INFO - Initializing sales report scheduler at 2026-04-27 23:41:21.019296
+2026-04-27 23:41:21,019 - __main__ - INFO - Running initial report for testing...
+2026-04-27 23:41:21,019 - __main__ - INFO - ============================================================
+2026-04-27 23:41:21,019 - __main__ - INFO - Starting weekly sales report...
+2026-04-27 23:41:21,019 - __main__ - INFO - ============================================================
+2026-04-27 23:41:21,019 - __main__ - INFO - Step 1: Loading sales data...
+2026-04-27 23:41:21,025 - analyzer - INFO - Loaded 5 rows from data/sales.csv
+2026-04-27 23:41:21,025 - analyzer - INFO - Using last 5 rows for analysis
+2026-04-27 23:41:21,028 - __main__ - INFO - ✓ Sales data loaded successfully
+2026-04-27 23:41:21,028 - __main__ - INFO - Step 2: Generating report with Mistral AI...
+2026-04-27 23:41:21,107 - analyzer - INFO - Sending data to Mistral (attempt 1/2)...
+2026-04-27 23:41:23,227 - httpx - INFO - HTTP Request: POST https://api.mistral.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-27 23:41:23,234 - analyzer - INFO - Report generated successfully
+2026-04-27 23:41:23,234 - __main__ - INFO - ✓ Report generated successfully
+2026-04-27 23:41:23,234 - __main__ - INFO - Step 3: Sending report by email...
+2026-04-27 23:41:23,251 - emailer - INFO - Connecting to SMTP server...
+2026-04-27 23:41:23,937 - emailer - INFO - Report sent successfully to: shullyson4u2c1@gmail.com
+2026-04-27 23:41:23,937 - __main__ - INFO - ✓ Report sent successfully
+2026-04-27 23:41:23,937 - __main__ - INFO - ============================================================
+2026-04-27 23:41:23,937 - __main__ - INFO - ✓ Weekly report completed successfully!
+2026-04-27 23:41:23,937 - __main__ - INFO - ============================================================
+2026-04-27 23:41:23,938 - __main__ - INFO - Scheduler configured: Weekly reports at Monday 8:00 AM
+2026-04-27 23:41:23,938 - __main__ - INFO - Scheduler running. Press Ctrl+C to exit.
+2026-04-27 23:42:12,123 - __main__ - INFO - Scheduler stopped by user
